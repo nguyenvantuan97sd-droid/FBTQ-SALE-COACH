@@ -1,0 +1,34 @@
+/* ===================== Gọi thoại thời gian thực ===================== */
+.vc{background:linear-gradient(160deg,#0f2a5c,#16479e 60%,#1f6feb);color:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 14px 34px rgba(15,42,92,.25);max-width:860px}
+.vc-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.vc-who{display:flex;align-items:center;gap:14px;min-width:0}
+.vc-who b{display:block;font-size:19px}.vc-who small{display:block;color:#c9dbff;font-size:13.5px}
+.vc-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.35);flex-shrink:0;position:relative}
+.vc-av.talk::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid #7fe0a8;animation:vcPulse 1.1s ease-out infinite}
+@keyframes vcPulse{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.18)}}
+.vc-clock{display:flex;align-items:baseline;gap:8px;background:rgba(0,0,0,.2);border-radius:14px;padding:8px 14px}
+.vc-clock span{font-size:13px;color:#c9dbff}.vc-clock b{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:.02em}.vc-clock small{color:#9fb7e6}
+.vc-dot{width:10px;height:10px;border-radius:50%;background:#f5b041;display:inline-block;align-self:center}
+.vc-dot.live{background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.25)}.vc-dot.failed{background:#e5483d}.vc-dot.ending{background:#9aa7bd}
+.vc-ind{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.vc-chip{font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.12);color:#dbe7ff}
+.vc-chip.on{background:#2ecc71;color:#06301a}.vc-chip.s.on{background:#ffd27a;color:#3a2600}.vc-chip.x{background:rgba(255,255,255,.08)}
+.vc .vc-tr{background:#fff;color:var(--tx);border-radius:14px;margin:0 0 12px}
+html[data-theme="dark"] .vc .vc-tr{background:#162036}
+.vc-tx{list-style:none;margin:0 0 14px;padding:12px;max-height:280px;overflow:auto;background:rgba(0,0,0,.18);border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.vc-tx:empty::before{content:"Bản ghi chữ cuộc gọi sẽ hiện ở đây…";color:#9fb7e6;font-size:14px}
+.vc-tx li{max-width:80%;padding:8px 12px;border-radius:12px;font-size:14.5px;line-height:1.45;background:rgba(255,255,255,.14)}
+.vc-tx li small{display:block;font-size:11.5px;font-weight:700;color:#c9dbff;margin-bottom:2px}
+.vc-tx li.s{align-self:flex-end;background:#fff;color:#0f2a5c}.vc-tx li.s small{color:#1645b8}
+.vc .flag{background:#fde4e1;color:#a3261a}
+.vc-ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.vc-b{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.vc-b.mic{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}.vc-b.mic.off{background:#ffd27a;color:#3a2600}
+.vc-b.end{background:#e5483d;color:#fff;box-shadow:0 6px 16px rgba(229,72,61,.4)}.vc-b.end:hover{background:#cf3a30}
+.vc-b:disabled{opacity:.6;cursor:default}
+.vc-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vc-note{font-size:12.5px;color:#c9dbff;margin:14px 0 0;line-height:1.5;text-align:center}
+.vc-go{margin-right:6px}
+.vc-badge{display:inline-block;background:var(--pr-50,#eef5ff);color:var(--pr-700,#1645b8);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;margin:0 0 8px}
+@media(max-width:560px){.vc{padding:16px;border-radius:16px}.vc-clock b{font-size:22px}.vc-tx li{max-width:92%}.vc-b{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.vc-av.talk::after{animation:none}}

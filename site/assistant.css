@@ -1,0 +1,103 @@
+/* FBTQ — Trợ lý FBTQ (robot AI). Màu thương hiệu #1f6feb. */
+#fa{position:fixed;right:24px;bottom:24px;z-index:90;font:inherit}
+#fa[hidden]{display:none}
+#fa .fa-face{display:block;border-radius:50%;overflow:hidden;background:#1450c8}
+#fa .fa-face svg{display:block;width:100%;height:100%}
+#fa .fa-eyes{transform-box:fill-box;transform-origin:50% 60%;animation:faBlink 5s infinite}
+#fa .fa-btn .fa-eyes{animation-delay:1.2s}
+
+/* nút robot */
+#fa .fa-btn{all:unset;position:relative;display:block;width:64px;height:64px;border-radius:50%;cursor:pointer;
+  box-shadow:0 10px 28px -6px rgba(31,111,235,.6),0 0 0 3px #ffffff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+#fa .fa-btn>.fa-face{width:64px;height:64px;animation:faBob 3.2s ease-in-out infinite}
+#fa .fa-btn:hover{transform:translateY(-2px) scale(1.04)}
+#fa .fa-btn:focus-visible{outline:3px solid rgba(31,111,235,.45);outline-offset:4px}
+#fa .fa-ring{position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(31,111,235,.55);animation:faPulse 2.6s ease-out infinite;pointer-events:none}
+#fa.on .fa-ring,#fa.on .fa-btn>.fa-face{animation:none}
+#fa .fa-btn::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid #ffffff}
+#fa .fa-tag{position:absolute;right:76px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;
+  color:#ffffff;background:#0f1b33;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#fa .fa-btn:hover .fa-tag,#fa .fa-btn:focus-visible .fa-tag{opacity:1;transform:translateY(-50%)}
+#fa.on .fa-tag{display:none}
+
+/* lời chào */
+#fa .fa-hi{position:absolute;right:0;bottom:80px;width:230px;padding:12px 30px 12px 14px;border-radius:16px 16px 4px 16px;background:#ffffff;color:#26354f;font-size:13.5px;line-height:1.45;
+  border:1px solid #e3eaf5;box-shadow:0 14px 34px -10px rgba(16,36,80,.3);cursor:pointer;animation:faIn .35s cubic-bezier(.2,.8,.2,1) both}
+#fa .fa-hi[hidden]{display:none}
+#fa .fa-hi b{color:#1f6feb}
+#fa .fa-hi-x{all:unset;position:absolute;right:8px;top:6px;width:20px;height:20px;text-align:center;line-height:20px;font-size:16px;color:#8493ab;cursor:pointer;border-radius:6px}
+#fa .fa-hi-x:hover{background:#eef3fa}
+
+/* khung chat */
+#fa .fa-panel{position:absolute;right:0;bottom:80px;width:384px;height:min(600px,calc(100vh - 120px));display:flex;flex-direction:column;overflow:hidden;
+  background:#ffffff;border:1px solid #e3eaf5;border-radius:22px;box-shadow:0 30px 70px -18px rgba(16,36,80,.38);animation:faIn .28s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom right}
+#fa .fa-panel[hidden]{display:none}
+#fa .fa-hd{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;color:#ffffff;background:linear-gradient(135deg,#123784 0%,#1f6feb 100%)}
+#fa .fa-av{flex:none;width:42px;height:42px;box-shadow:0 0 0 2px rgba(255,255,255,.65)}
+#fa .fa-tt{flex:1;min-width:0}
+#fa .fa-tt b{display:block;font-size:15.5px;color:#ffffff}
+#fa .fa-tt small{display:flex;align-items:center;gap:6px;font-size:12px;color:#d6e4fd}
+#fa .fa-tt small i{width:7px;height:7px;border-radius:50%;background:#4ade80}
+#fa .fa-ic{all:unset;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;cursor:pointer;color:#dbe7fd}
+#fa .fa-ic:hover{background:rgba(255,255,255,.16);color:#ffffff}
+#fa .fa-ic:focus-visible{outline:2px solid #ffffff}
+#fa .fa-ic svg,#fa .fa-in button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+#fa .fa-body{flex:1;overflow-y:auto;padding:16px 14px;background:#f6f8fc;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+#fa .fa-w{text-align:center;padding:8px 6px 4px}
+#fa .fa-big{width:88px;height:88px;margin:0 auto 10px;box-shadow:0 10px 24px -8px rgba(31,111,235,.55)}
+#fa .fa-w h3{margin:0 0 6px;font-size:18px;color:#0f1b33}
+#fa .fa-w p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#5b6b85}
+#fa .fa-chips{display:flex;flex-direction:column;gap:8px}
+#fa .fa-chips button{all:unset;box-sizing:border-box;text-align:left;padding:10px 14px;border-radius:12px;background:#ffffff;border:1px solid #dde6f3;color:#1f6feb;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+#fa .fa-chips button:hover{border-color:#1f6feb;background:#eef5ff}
+#fa .fa-chips button:focus-visible{outline:2px solid #1f6feb}
+
+#fa .fa-m{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+#fa .fa-u{justify-content:flex-end}
+#fa .fa-mini{flex:none;width:28px;height:28px}
+#fa .fa-b{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere}
+#fa .fa-a .fa-b{background:#ffffff;color:#1d2b45;border:1px solid #e3eaf5;border-bottom-left-radius:5px}
+#fa .fa-u .fa-b{background:#1f6feb;color:#ffffff;border-bottom-right-radius:5px}
+#fa .fa-b p{margin:0 0 6px}#fa .fa-b p:last-child{margin:0}
+#fa .fa-b ul{margin:4px 0 6px;padding-left:18px}#fa .fa-b li{margin:2px 0}
+#fa .fa-go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#fa .fa-go button{all:unset;padding:6px 11px;border-radius:9px;font-size:12.5px;font-weight:700;color:#1f6feb;background:#eef5ff;cursor:pointer}
+#fa .fa-go button:hover{background:#dbe9fe}
+#fa .fa-go button:focus-visible{outline:2px solid #1f6feb}
+#fa .fa-src{margin-top:8px!important;font-size:11.5px;color:#8493ab}
+#fa .fa-typing{display:flex;gap:4px;align-items:center;padding:13px 14px}
+#fa .fa-typing i{width:7px;height:7px;border-radius:50%;background:#97a4ba;animation:faDot 1.2s infinite}
+#fa .fa-typing i:nth-child(2){animation-delay:.15s}#fa .fa-typing i:nth-child(3){animation-delay:.3s}
+
+#fa .fa-in{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 6px;background:#ffffff;border-top:1px solid #edf1f7}
+#fa .fa-in textarea{flex:1;resize:none;min-height:42px;max-height:120px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid #dde5f1;background:#f8fafd;font:inherit;font-size:14px;line-height:1.4;color:#1d2b45}
+#fa .fa-in textarea:focus{outline:none;border-color:#1f6feb;background:#ffffff;box-shadow:0 0 0 3px rgba(31,111,235,.14)}
+#fa .fa-in button{all:unset;flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#1f6feb;color:#ffffff;cursor:pointer}
+#fa .fa-in button:hover{background:#1a5fd0}
+#fa .fa-in button:focus-visible{outline:3px solid rgba(31,111,235,.35);outline-offset:2px}
+#fa .fa-note{margin:0;padding:0 14px 10px;font-size:11px;color:#97a4ba;text-align:center;background:#ffffff}
+
+@keyframes faIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes faPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes faBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes faBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@keyframes faDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* giao diện tối */
+html[data-theme="dark"] #fa .fa-btn{box-shadow:0 10px 28px -6px rgba(0,0,0,.6),0 0 0 3px #162036}
+html[data-theme="dark"] #fa .fa-panel,html[data-theme="dark"] #fa .fa-hi{border-color:#223152}
+html[data-theme="dark"] #fa .fa-body{background:#0f1729}
+html[data-theme="dark"] #fa .fa-u .fa-b{background:#1f6feb;color:#ffffff}
+html[data-theme="dark"] #fa .fa-hd{background:linear-gradient(135deg,#0d2860 0%,#1a5fd0 100%)}
+
+/* màn hình hẹp: khung chat gần toàn màn hình */
+@media (max-width:640px){
+  #fa{right:14px;bottom:14px}
+  #fa .fa-btn,#fa .fa-btn>.fa-face{width:56px;height:56px}
+  #fa .fa-panel{position:fixed;left:8px;right:8px;bottom:8px;top:max(8px,env(safe-area-inset-top));width:auto;height:auto;border-radius:20px}
+  #fa.on .fa-btn{display:none}
+  #fa .fa-hi{bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){#fa *{animation:none!important;transition:none!important}}
+@media print{#fa{display:none!important}}

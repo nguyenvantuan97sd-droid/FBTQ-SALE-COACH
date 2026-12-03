@@ -1,0 +1,169 @@
+/* =====================================================================
+   FBTQ Sales Coach — Giai đoạn 1: Design system + sửa lỗi giao diện
+   - Chỉ là lớp CSS phủ lên, KHÔNG đổi logic, KHÔNG đổi màu thương hiệu.
+   - Nhúng ngay SAU thẻ <style> gốc (trước thẻ đóng head):
+       <link rel="stylesheet" href="/fbtq-upgrade.css">
+   - Rollback: xoá dòng <link> đó.
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (dẫn xuất từ màu gốc #1f6feb) ---------- */
+:root{
+  /* Thương hiệu */
+  --pr-50:#eef5ff; --pr-100:#dbe9fe; --pr-200:#bcd6fa; --pr-400:#4592f5;
+  --pr:#1f6feb; --pr-600:#1a5fd0; --pr-700:#1645b8; --pr-900:#14243e;
+  /* Trạng thái */
+  --ok:#22a85a; --ok-bg:#e3f7ec; --ok-tx:#0b6b36;
+  --warn:#f08a1f; --warn-bg:#fff3e2; --warn-tx:#8a4a00;
+  --bad:#e5483d; --bad-bg:#fdecea; --bad-tx:#a3261a;
+  --acc:#7448cc;
+  /* Chữ & nền (giữ giá trị gốc) */
+  --tx:#14243e; --mu:#5d6d86; --ln:#e1e8f3; --card:#fff; --bg:#edf3fb;
+  /* Khoảng cách 4-pt */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  /* Bo góc */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
+  /* Elevation — bóng ám xanh như bản gốc */
+  --e1:0 1px 2px rgba(20,36,62,.06),0 4px 14px rgba(30,60,120,.07);
+  --e2:0 2px 4px rgba(20,36,62,.06),0 10px 24px rgba(30,60,120,.12);
+  --e3:0 12px 40px rgba(20,36,62,.22);
+  /* Focus */
+  --focus:0 0 0 3px #fff,0 0 0 5px var(--pr);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- 2. Nền tảng ---------- */
+body{color:var(--tx)}
+.big,.kpi b,.ov b,.ring b,.gr strong,.lbr b,.row b,.pr b,.tb td{font-variant-numeric:tabular-nums}
+::selection{background:var(--pr-200)}
+
+/* Focus rõ ràng cho bàn phím (bản gốc dùng all:unset làm mất outline) */
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:none!important; box-shadow:var(--focus)!important; border-radius:var(--r-sm);
+}
+nav button:focus-visible,.pc:focus-visible,.t4:focus-visible{border-radius:var(--r-md)}
+/* <a onclick> không có href vẫn hiện con trỏ + gạch chân khi hover */
+a[onclick]{cursor:pointer;text-decoration:none}
+a[onclick]:hover{text-decoration:underline}
+
+/* ---------- 3. Nút bấm: hover / active / disabled ---------- */
+.btn,.go,.gg,.lo,.hi,.t4,.pc{transition:background-color .15s var(--ease),box-shadow .15s var(--ease),transform .12s var(--ease),filter .15s}
+.btn{font-weight:600;min-height:38px;border-radius:10px;box-shadow:0 1px 2px rgba(31,111,235,.25)}
+.btn:hover{background:var(--pr-600)}
+.btn:active{transform:translateY(1px)}
+.btn.g{box-shadow:none;background:#f3f7fd;color:var(--pr-700)}
+.btn.g:hover{background:var(--pr-100);border-color:var(--pr-200)}
+.btn[disabled],.go[disabled],.gg[disabled]{opacity:.55;cursor:not-allowed;transform:none;filter:grayscale(.2)}
+.go:hover{background:var(--pr-100)}
+.si:first-of-type .go:hover{background:var(--pr-600)}
+#auth .gg:hover:not([disabled]){background:var(--pr-600)}
+.lo:hover,.hi:hover{background:var(--pr-50);border-color:var(--pr-200)}
+
+/* ---------- 4. Sidebar & điều hướng ---------- */
+nav button{transition:background-color .15s,color .15s}
+nav button:hover:not(.on){background:var(--pr-50);color:var(--pr-700)}
+nav button.on{background:linear-gradient(135deg,var(--pr),var(--pr-600))}
+aside{box-shadow:1px 0 0 var(--ln)}
+
+/* ---------- 5. Tile trang chủ: giữ tông, tăng tương phản chữ trắng ---------- */
+.t4{position:relative;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.t4::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 55%);pointer-events:none}
+.t4:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(20,36,62,.18)}
+.t4 u{text-shadow:none}
+.g4 .t4:nth-child(1){background:linear-gradient(135deg,#3a86ee,#2259c9)!important}
+.g4 .t4:nth-child(2){background:linear-gradient(135deg,#25a85d,#147a3f)!important}
+.g4 .t4:nth-child(3){background:linear-gradient(135deg,#e07b0c,#b85604)!important}
+.g4 .t4:nth-child(4){background:linear-gradient(135deg,#9563e0,#6a3fc0)!important}
+
+/* ---------- 6. Card / box: phân tầng rõ ---------- */
+.bx,.kpi{box-shadow:var(--e1);border:1px solid rgba(225,232,243,.7)}
+.card{box-shadow:var(--e1);border-color:rgba(225,232,243,.9)}
+.kpi{position:relative}
+.kpi b{line-height:1.1}
+.kpi small{font-size:13px;font-weight:500}
+
+/* ---------- 7. Bảng dữ liệu ---------- */
+table.tb{border-collapse:separate;border-spacing:0}
+.tb th{position:sticky;top:0;background:#f6f9fe;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;z-index:1}
+.tb th:first-child{border-top-left-radius:var(--r-sm)}
+.tb th:last-child{border-top-right-radius:var(--r-sm)}
+.tb tr:nth-child(even) td{background:#fbfdff}
+.tb tr:hover td{background:var(--pr-50)}
+.tb td:nth-child(3),.tb td:nth-child(4),.tb th:nth-child(3),.tb th:nth-child(4){text-align:right}
+
+/* ---------- 8. Form ---------- */
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--pr)!important}
+select{padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--ln);background:#fff;color:var(--tx);font:inherit;min-height:38px}
+
+/* ---------- 9. Trạng thái / thông báo ---------- */
+.flag{background:var(--bad-bg);color:var(--bad-tx);border-left:4px solid var(--bad)}
+.tip{border-left:3px solid var(--pr-200)}
+.tag{background:var(--ok-bg);color:var(--ok-tx)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-tx)}
+
+/* Skeleton (dùng ở Giai đoạn 2) */
+.skel{display:block;height:14px;border-radius:6px;margin:8px 0;
+  background:linear-gradient(90deg,#e9eff8 25%,#f5f8fd 50%,#e9eff8 75%);background-size:200% 100%;animation:skel 1.2s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+
+/* Toast (dùng ở Giai đoạn 2) */
+.toast-wrap{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:200;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--pr-900);color:#fff;border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--e3);font-size:14px;animation:tin .2s var(--ease)}
+.toast.ok{background:#0f5d33}.toast.bad{background:#8e2016}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- 10. Responsive & cảm ứng ---------- */
+@media(max-width:1100px) and (min-width:761px){
+  aside{width:200px}
+  nav button{padding:11px 12px;font-size:14px}
+}
+@media(max-width:760px){
+  /* SỬA LỖI: bản gốc ẩn #uc => mất nút Đăng xuất trên mobile */
+  #uc{display:block!important;flex-shrink:0}
+  #uc .uc{display:none}
+  #uc .lo{width:auto;margin:0;padding:9px 12px;white-space:nowrap;min-height:44px}
+  aside{gap:8px;box-shadow:0 2px 8px rgba(20,36,62,.08);-webkit-overflow-scrolling:touch}
+  nav button{min-height:44px}
+  .btn,.go,select,.inp input{min-height:44px}
+  .card,.bx{padding:14px}
+  .tb{font-size:13px}
+  .tb th,.tb td{padding:8px}
+  .chat{height:52vh}
+  .t4 small{font-size:13.5px}
+}
+
+/* ---------- 11. Giảm chuyển động ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- 12. In ấn (phiếu kết quả) ---------- */
+@media print{
+  aside,#tb,.ctl,.ac,.btn{display:none!important}
+  body{background:#fff}
+  .card,.bx{box-shadow:none;border:1px solid #ccc}
+}
+
+/* ===================== Giai đoạn 2: thành phần UX ===================== */
+.toast{display:flex;align-items:center;gap:10px}
+.toast span{flex:1;line-height:1.4}
+.toast-act{all:unset;cursor:pointer;font-weight:700;color:#9cc4ff;padding:4px 6px;border-radius:6px}
+.toast.ok .toast-act,.toast.bad .toast-act{color:#fff;text-decoration:underline}
+.toast-x{all:unset;cursor:pointer;font-size:18px;line-height:1;opacity:.75;padding:2px 6px;border-radius:6px}
+.toast-x:hover,.toast-act:hover{background:rgba(255,255,255,.12)}
+.dlg-bg{position:fixed;inset:0;z-index:300;background:rgba(20,36,62,.45);display:grid;place-items:center;padding:16px;animation:fin .15s}
+.dlg{background:#fff;border-radius:var(--r-lg);box-shadow:var(--e3);width:100%;max-width:420px;padding:22px 22px 18px;animation:tin .18s var(--ease)}
+.dlg h3{margin:0 0 6px;font-size:18px}
+.dlg p{margin:0 0 18px;color:var(--mu);font-size:14.5px;line-height:1.5}
+.dlg-ac{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@keyframes fin{from{opacity:0}}
+.btn.danger{background:var(--bad);box-shadow:0 1px 2px rgba(229,72,61,.3)}
+.btn.danger:hover{background:#c9362c}
+.btn.danger-g{background:var(--bad-bg);color:var(--bad-tx);border-color:#f6c9c4}
+.btn.danger-g:hover{background:#fbd9d5}
+.empty{text-align:center;padding:24px 12px;color:var(--mu)}
+.empty b{display:block;color:var(--tx);font-size:16px;margin-bottom:6px}
+.empty p{margin:0 auto 14px;max-width:420px}
+#tb{justify-content:space-between}
+.tb-title{font-weight:700;color:var(--pr-900);font-size:15px;opacity:.75}
+@media(max-width:760px){.dlg-ac .btn{flex:1}.tb-title{display:none}#tb{justify-content:flex-end}}

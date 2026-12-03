@@ -1,0 +1,9 @@
+/* ===================== Tải file ghi âm → chữ ===================== */
+.stt-n{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13.5px;line-height:1.45}
+.stt-n.busy{background:var(--pr-50,#eef5ff);color:var(--pr-700,#1645b8)}
+.stt-n.ok{background:var(--ok-bg,#e3f7ec);color:var(--ok-tx,#0b6b36)}
+.stt-n.err{background:var(--warn-bg,#fff3e2);color:var(--warn-tx,#8a4a00)}
+.stt-n .btn{margin-left:auto}
+.stt-sp{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sttSp .8s linear infinite;flex-shrink:0}
+@keyframes sttSp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.stt-sp{animation:none}}

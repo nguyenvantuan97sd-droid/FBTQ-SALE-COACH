@@ -1,0 +1,8 @@
+/* ===================== AI luyện theo tài liệu công ty ===================== */
+.aikb-note{display:flex;flex-direction:column;gap:4px;background:linear-gradient(135deg,#eef5ff,#f6f0ff);border:1px solid #d6e3fb;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:13.5px;color:#33415c;line-height:1.5}
+.aikb-note b{font-size:14.5px;color:var(--pr-900)}
+.aikb-tag{display:inline-block;vertical-align:middle;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 9px;margin-left:6px;background:var(--pr-100);color:var(--pr-700);white-space:nowrap}
+.aikb-tag.care{background:var(--warn-bg);color:var(--warn-tx)}
+.aikb-tag.new{background:var(--ok-bg);color:var(--ok-tx)}
+.aikb-pf{background:#fff8e6;border:1px solid #f3dca8;border-left:4px solid #f5a623;border-radius:9px;padding:9px 12px;margin:6px 0;font-size:14px;color:#3d3220;line-height:1.5}
+.aikb-pf b{margin-right:4px}.aikb-pf span{display:block;color:#7a5a1a;font-size:13px;margin-top:2px}

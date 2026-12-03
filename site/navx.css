@@ -1,0 +1,50 @@
+/* ===================== Điều hướng nhanh & tìm kiếm ===================== */
+/* Công tắc Quản lý | Nhân viên */
+.ms{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--ln)}
+.ms button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--mu);white-space:nowrap}
+.ms button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ms button:hover{color:var(--tx)}
+.ms button[aria-pressed="true"]{background:var(--pr);color:#fff;box-shadow:0 2px 6px rgba(31,111,235,.3)}
+.ms button:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+/* Nút tìm nhanh */
+.cp-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 12px;min-width:220px;border-radius:10px;background:var(--card,#fff);border:1px solid var(--ln);color:var(--mu);font-size:14px}
+.cp-btn:hover{border-color:var(--pr)}
+.cp-btn:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+.cp-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cp-btn span{flex:1}
+kbd{font:inherit;font-size:11px;font-weight:700;color:var(--mu);background:var(--bg);border:1px solid var(--ln);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+#tb{flex-wrap:wrap;row-gap:8px}
+#tb .tb-r{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:1100px){.cp-btn{min-width:0}.cp-btn span,.cp-btn kbd{display:none}.ms button span{display:none}.ms button{padding:0 10px}}
+/* Logo bấm được */
+aside img.lg[data-home]{cursor:pointer;border-radius:12px}
+aside img.lg[data-home]:focus-visible{outline:2px solid var(--pr);outline-offset:4px}
+/* Hộp tìm nhanh */
+.cp-ov{position:fixed;inset:0;z-index:320;background:rgba(15,27,51,.45);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px;animation:pfIn .12s ease}
+.cp{width:min(640px,100%);max-height:72vh;display:flex;flex-direction:column;background:var(--card,#fff);border-radius:16px;box-shadow:0 24px 60px rgba(15,27,51,.35);overflow:hidden;border:1px solid var(--ln)}
+.cp-in{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.cp-in svg{width:20px;height:20px;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;flex-shrink:0}
+.cp-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--tx);padding:6px 0}
+.cp-l{list-style:none;margin:0;padding:6px;overflow:auto;flex:1}
+.cp-g{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:10px 10px 4px}
+.cp-o{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:10px;cursor:pointer}
+.cp-o b{font-size:14.5px;font-weight:600;color:var(--tx)}
+.cp-o small{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-o.on,.cp-o:hover{background:var(--pr-50,#eef5ff)}
+.cp-o.on b{color:var(--pr-700,#1645b8)}
+.cp-e{padding:24px 12px;text-align:center;color:var(--mu)}
+.cp-f{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu)}
+.cp-f .cp-tip{margin-left:auto}
+.cp-f kbd{margin:0 2px}
+@media(max-width:560px){.cp-ov{padding-top:12px}.cp{max-height:88vh}.cp-f .cp-tip{display:none}}
+/* Thanh tìm kiếm + bộ lọc trong trang danh sách */
+.lf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;width:100%}
+.ph-bar .lf-bar,.rv-bar .lf-bar,.rt-bar .lf-bar,.kb-top .lf-bar{margin:0 0 8px;flex-basis:100%}
+.lf-s{flex:1 1 240px;max-width:420px}
+.lf-f select{min-height:40px;border-radius:10px;border:1px solid var(--ln);padding:0 10px;background:var(--card,#fff);color:var(--tx);font:inherit;font-size:14px;max-width:100%}
+.lf-n{font-size:13px}
+.lf-x{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--bad-tx,#a3261a);padding:6px 10px;border-radius:8px}
+.lf-x[hidden]{display:none}
+.lf-x:hover{background:var(--bad-bg)}.lf-x:focus-visible{outline:2px solid var(--pr)}
+.lf-e{margin:0 0 12px}
+@media(max-width:560px){.lf-s{max-width:none;flex-basis:100%}.lf-f{flex:1 1 140px}.lf-f select{width:100%}}

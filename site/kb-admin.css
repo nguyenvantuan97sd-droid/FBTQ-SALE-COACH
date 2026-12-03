@@ -1,0 +1,24 @@
+/* ===================== Kho kiến thức AI ===================== */
+.kb-meter .kb-m{margin:10px 0}
+.kb-mt{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:5px}
+.kb-mt b{font-variant-numeric:tabular-nums}.kb-mt b.bad,small.bad{color:var(--bad-tx)}
+.kb-mb{height:9px;border-radius:9px;background:#e9eff8;overflow:hidden}
+.kb-mb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pr-400),var(--pr))}
+.kb-mb i.warn{background:var(--warn)}.kb-mb i.bad{background:var(--bad)}
+.kb-tabs{margin:0 0 14px}
+.kb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kb-top .sub{margin:0;max-width:640px}
+.kb-tb td.wr small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.kb-act{white-space:nowrap;text-align:right!important}.kb-act .btn{margin-left:6px}
+.kb-chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.kb-chip.base{background:#eef2f8;color:#5d6d86}.kb-chip.ed{background:var(--pr-100);color:var(--pr-700)}
+.kb-chip.new{background:var(--ok-bg);color:var(--ok-tx)}.kb-chip.off{background:var(--bad-bg);color:var(--bad-tx)}
+.kb-chip.care{background:var(--warn-bg);color:var(--warn-tx)}.kb-chip.sale{background:#eef5ff;color:var(--pr-700)}
+.kb-ed{border:1.5px solid var(--pr-200)}
+.kb-f{display:block;margin:10px 0}
+.kb-f>span{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--tx)}
+.kb-f input,.kb-f select,.kb-f textarea{width:100%;box-sizing:border-box}
+.kb-f textarea{padding:10px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.kb-f small{display:block;color:var(--mu);font-size:12.5px;margin-top:4px}
+.kb-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:760px){.kb-g2{grid-template-columns:1fr}.kb-act{white-space:normal}.kb-act .btn{margin:4px 4px 0 0}.kb-tabs{display:flex;overflow-x:auto}.kb-tabs button{white-space:nowrap}}
